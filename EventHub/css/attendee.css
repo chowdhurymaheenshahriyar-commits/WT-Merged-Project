@@ -1,0 +1,308 @@
+* {
+ box-sizing: border-box;
+}
+
+body {
+ font-family: Arial, sans-serif;
+ background-color: #f4f6f9;
+ margin: 0;
+}
+
+/* ---------- Layout: sidebar + main area (same as the other dashboards) ---------- */
+.layout {
+ display: flex;
+}
+
+.sidebar {
+ width: 250px;
+ min-height: 100vh;
+ background-color: #1e3a6d;
+ padding: 20px;
+}
+
+.sidebar h2 {
+ color: white;
+ font-size: 24px;
+ margin-bottom: 30px;
+}
+
+.sidebar a {
+ display: block;
+ color: white;
+ text-decoration: none;
+ padding: 12px 10px;
+}
+
+.sidebar a:hover {
+ background-color: #2b4f8f;
+}
+
+.main {
+ flex: 1;
+ padding: 30px;
+}
+
+.main h1 {
+ color: #1e3a6d;
+}
+
+/* ---------- Stat cards ---------- */
+.cards {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 20px;
+ margin-bottom: 20px;
+}
+
+.card {
+ background-color: #ffffff;
+ padding: 25px;
+ min-width: 200px;
+ border-radius: 8px;
+ box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Filters and event cards ---------- */
+.filters {
+ margin-bottom: 20px;
+}
+
+.time-btn {
+ width: auto;
+ padding: 8px 16px;
+ margin-right: 6px;
+ background-color: #ffffff;
+ color: #1e3a6d;
+ border: 2px solid #1e3a6d;
+ font-size: 14px;
+}
+
+.time-btn:hover {
+ background-color: #dbe5f5;
+}
+
+.time-btn.active {
+ background-color: #1e3a6d;
+ color: white;
+}
+
+#categoryFilter {
+ width: 200px;
+ padding: 8px;
+ margin-left: 10px;
+}
+
+.event-list {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 20px;
+}
+
+.event-card {
+ width: 260px;
+ background-color: #ffffff;
+ padding: 20px;
+ border-radius: 8px;
+ box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.event-card h3 {
+ margin-top: 0;
+ color: #1e3a6d;
+}
+
+.event-card p {
+ margin: 6px 0;
+ font-size: 14px;
+}
+
+.tag {
+ display: inline-block;
+ background-color: #dbe5f5;
+ color: #1e3a6d;
+ padding: 3px 10px;
+ border-radius: 12px;
+ font-size: 13px;
+}
+
+.btn-link {
+ display: inline-block;
+ background-color: #1e3a6d;
+ color: white;
+ text-decoration: none;
+ padding: 8px 16px;
+ border-radius: 4px;
+ margin-top: 10px;
+ transition: background-color 0.3s;
+}
+
+.btn-link:hover {
+ background-color: #14284d;
+}
+
+/* ---------- Cards for details, seats and payment ---------- */
+.container {
+ max-width: 450px;
+ background-color: #ffffff;
+ padding: 25px;
+ border-radius: 8px;
+ box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.container.wide {
+ max-width: 620px;
+}
+
+.container h2 {
+ color: #1e3a6d;
+ margin-top: 0;
+}
+
+.container p {
+ margin: 8px 0;
+}
+
+/* ---------- Seat grid ---------- */
+.legend {
+ margin-bottom: 15px;
+ font-size: 14px;
+}
+
+.legend .seat {
+ width: 30px;
+ height: 30px;
+ line-height: 30px;
+ margin: 0 4px 0 12px;
+ cursor: default;
+}
+
+.seat-grid {
+ display: grid;
+ grid-template-columns: repeat(10, 1fr);
+ gap: 6px;
+ margin-bottom: 20px;
+}
+
+.seat {
+ display: inline-block;
+ text-align: center;
+ height: 38px;
+ line-height: 36px;
+ border: 2px solid #1e3a6d;
+ border-radius: 6px;
+ font-size: 13px;
+ cursor: pointer;
+}
+
+.seat:hover {
+ background-color: #dbe5f5;
+}
+
+.seat.selected {
+ background-color: #1e3a6d;
+ color: white;
+}
+
+.seat.taken {
+ background-color: #cccccc;
+ border-color: #999999;
+ color: #777777;
+ cursor: not-allowed;
+}
+
+/* ---------- Forms ---------- */
+.form-group {
+ margin-bottom: 15px;
+}
+
+label {
+ display: block;
+ font-weight: bold;
+ margin-bottom: 5px;
+}
+
+input[type="text"],
+select {
+ width: 100%;
+ padding: 8px;
+ border: 2px solid #ccc;
+ border-radius: 4px;
+ font-size: 14px;
+}
+
+input:focus,
+select:focus {
+ outline: 2px solid #1e3a6d;
+}
+
+/* Error text and border classes used by JavaScript */
+.error {
+ display: block;
+ color: red;
+ font-size: 13px;
+ margin-top: 4px;
+}
+
+.errorBorder {
+ border-color: red !important;
+}
+
+.successBorder {
+ border-color: green !important;
+}
+
+button {
+ width: 100%;
+ padding: 10px;
+ background-color: #1e3a6d;
+ color: white;
+ border: none;
+ border-radius: 4px;
+ font-size: 16px;
+ cursor: pointer;
+ transition: background-color 0.3s;
+}
+
+button:hover {
+ background-color: #14284d;
+}
+
+.links {
+ text-align: center;
+ margin-top: 15px;
+ font-size: 14px;
+}
+
+.links a {
+ color: #1e3a6d;
+}
+
+/* ---------- Table ---------- */
+table {
+ width: 100%;
+ border-collapse: collapse;
+ background-color: #ffffff;
+ margin-bottom: 25px;
+ box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+th {
+ background-color: #1e3a6d;
+ color: white;
+ text-align: left;
+}
+
+th, td {
+ padding: 10px;
+ border-bottom: 1px solid #dddddd;
+ font-size: 14px;
+}
+
+/* Light grey "Select" text before a choice is made */
+select:invalid {
+ color: #888;
+}
+
+select option {
+ color: black;
+}

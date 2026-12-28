@@ -1,0 +1,72 @@
+<?php session_start(); ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>Register | EventHub</title>
+ <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="auth">
+ <div class="brand">EventHub</div>
+ <div class="container">
+ <h2>Create Account</h2>
+<?php
+if (isset($_SESSION["errors"])) {
+ foreach ($_SESSION["errors"] as $error) {
+ echo "<p style='color:red;'>" . htmlspecialchars($error) . "</p>";
+ }
+ unset($_SESSION["errors"]);
+}
+if (isset($_SESSION["success"])) {
+ echo "<p style='color:green;'>" . htmlspecialchars($_SESSION["success"]) . "</p>";
+ unset($_SESSION["success"]);
+}
+?>
+ <form id="registerForm" action="../controller/authController.php" method="POST" novalidate>
+ <input type="hidden" name="action" value="register">
+ <div class="form-group">
+ <label for="name">Full Name</label>
+ <input type="text" id="name" name="name" placeholder="Enter your name">
+ <span class="error" id="nameError"></span>
+ </div>
+ <div class="form-group">
+ <label for="email">Email</label>
+ <input type="text" id="email" name="email" placeholder="Enter your email">
+ <span class="error" id="emailError"></span>
+ </div>
+ <div class="form-group">
+ <label for="mobile">Mobile Number</label>
+ <input type="text" id="mobile" name="mobile" placeholder="01XXXXXXXXX">
+ <span class="error" id="mobileError"></span>
+ </div>
+ <div class="form-group">
+ <label for="password">Password</label>
+ <input type="password" id="password" name="password" placeholder="Enter your password">
+ <span class="error" id="passwordError"></span>
+ </div>
+ <div class="form-group">
+ <label for="confirm">Confirm Password</label>
+ <input type="password" id="confirm" name="confirm" placeholder="Re-enter your password">
+ <span class="error" id="confirmError"></span>
+ </div>
+ <div class="form-group">
+ <label>Register As</label>
+ <div class="options">
+ <label><input type="radio" name="role" value="Attendee"> Attendee</label>
+ <label><input type="radio" name="role" value="Organizer"> Organizer</label>
+ </div>
+ <span class="error" id="roleError"></span>
+ </div>
+ <div class="form-group">
+ <label class="check-label"><input type="checkbox" id="terms" name="terms"> I agree to the terms and conditions</label>
+ <span class="error" id="termsError"></span>
+ </div>
+ <button type="submit">Register</button>
+ </form>
+ <div class="links">
+ Already have an account? <a href="login.php">Login</a>
+ </div>
+ </div>
+ <script src="../js/register.js"></script>
+</body>
+</html>
